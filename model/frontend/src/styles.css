@@ -1,0 +1,393 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f7f8;
+  color: #16202a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.appShell {
+  min-height: 100vh;
+  padding: clamp(16px, 4vw, 44px);
+}
+
+.authShell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 18px;
+}
+
+.authPanel {
+  display: grid;
+  gap: 24px;
+  width: min(430px, 100%);
+  padding: 30px;
+  border: 1px solid #d9e2e8;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 18px 48px rgba(30, 45, 60, 0.08);
+}
+
+.authIcon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #16202a;
+  color: #ffffff;
+}
+
+.authForm {
+  display: grid;
+  gap: 14px;
+}
+
+.authForm label {
+  display: grid;
+  gap: 7px;
+  color: #33414d;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.authForm input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid #cdd8df;
+  border-radius: 8px;
+  color: #16202a;
+}
+
+.authForm input:focus {
+  outline: 3px solid rgba(61, 116, 109, 0.18);
+  border-color: #3d746d;
+}
+
+.authMessage {
+  margin: 0;
+  color: #b43d2d;
+}
+
+.linkButton {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #3d746d;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: 1180px;
+  margin: 0 auto 18px;
+}
+
+.topBar strong {
+  display: block;
+  color: #16202a;
+  overflow-wrap: anywhere;
+}
+
+.logoutButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #16202a;
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(280px, 390px) minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.uploadPanel,
+.resultPanel {
+  overflow: hidden;
+  border: 1px solid #d9e2e8;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 18px 48px rgba(30, 45, 60, 0.08);
+}
+
+.uploadPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-height: 620px;
+  padding: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #3d746d;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 3vw, 2.55rem);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+.uploadForm {
+  display: grid;
+  gap: 16px;
+}
+
+.dropZone {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  min-height: 230px;
+  padding: 24px;
+  border: 2px dashed #a9bac7;
+  border-radius: 8px;
+  background: #f8fafb;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.dropZone:hover {
+  border-color: #3d746d;
+  background: #f1f7f5;
+}
+
+.dropZone input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dropIcon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #16202a;
+  color: #ffffff;
+}
+
+.dropTitle {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.dropMeta {
+  max-width: 100%;
+  color: #65727d;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.predictButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 50px;
+  border: 0;
+  border-radius: 8px;
+  background: #d4513c;
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.predictButton:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.spin {
+  animation: spin 850ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.message {
+  min-height: 24px;
+  margin: auto 0 0;
+  color: #52606b;
+}
+
+.resultPanel {
+  display: grid;
+  grid-template-rows: minmax(430px, 1fr) auto;
+}
+
+.imageStage {
+  display: grid;
+  place-items: center;
+  min-height: 430px;
+  background: #0f171e;
+}
+
+.imageStage img {
+  width: 100%;
+  height: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+}
+
+.placeholder {
+  padding: 24px;
+  color: #cfd8df;
+  text-align: center;
+}
+
+.summary {
+  display: grid;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid #d9e2e8;
+}
+
+.summary ul {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.summary li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f4f7f8;
+  color: #33414d;
+}
+
+.summary strong {
+  color: #3d746d;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(15, 23, 30, 0.58);
+}
+
+.resultModal {
+  display: grid;
+  gap: 12px;
+  width: min(420px, 100%);
+  padding: 24px;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+
+.resultModal h2 {
+  font-size: 1.85rem;
+}
+
+.resultModal p {
+  margin: 0;
+  color: #52606b;
+}
+
+.modalEyebrow {
+  color: #3d746d;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.resultModal button {
+  justify-self: start;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #16202a;
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (max-width: 780px) {
+  .appShell {
+    padding: 14px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .uploadPanel {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .dropZone {
+    min-height: 180px;
+  }
+
+  .resultPanel {
+    grid-template-rows: minmax(280px, auto) auto;
+  }
+
+  .imageStage {
+    min-height: 280px;
+  }
+}

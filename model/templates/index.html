@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Image Prediction</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <div class="upload-panel">
+          <div>
+            <p class="eyebrow">Model inference</p>
+            <h1>Upload an image and view the predicted result</h1>
+          </div>
+
+          <form id="predictionForm" class="upload-form">
+            <label class="drop-zone" for="imageInput">
+              <input id="imageInput" name="image" type="file" accept="image/*">
+              <span class="drop-icon" aria-hidden="true">+</span>
+              <span class="drop-title">Choose image</span>
+              <span id="fileName" class="drop-meta">JPG, PNG, BMP, or WEBP</span>
+            </label>
+
+            <button id="predictButton" type="submit">Predict image</button>
+          </form>
+
+          <p id="message" class="message" role="status"></p>
+        </div>
+
+        <div class="result-panel">
+          <div class="image-stage">
+            <img id="previewImage" alt="Uploaded preview">
+            <div id="placeholder" class="placeholder">
+              <span>Prediction image will appear here</span>
+            </div>
+          </div>
+
+          <div class="summary">
+            <h2>Detected labels</h2>
+            <ul id="labelsList">
+              <li>No prediction yet</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>

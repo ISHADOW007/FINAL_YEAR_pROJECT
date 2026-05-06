@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+uploads/
+runs/
+frontend/node_modules/
+frontend/dist/
+.env
+mongodb-data/
